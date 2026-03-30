@@ -78,6 +78,20 @@ This is the place for you to write reflections:
 
 #### Reflection Publisher-1
 
+1. Menurut saya, di kasus BambangShop ini kita tidak perlu trait untuk Subscriber. Semua subscriber punya struktur yang sama (url dan name) dan diperlakukan dengan cara yang sama juga. Trait baru diperlukan kalau ada berbagai jenis subscriber dengan behavior yang berbeda-beda, tapi di sini tidak ada, jadi satu struct sudah cukup
+
+2. Menurut saya DashMap lebih cocok daripada Vec untuk kasus ini. Karena url harus unik dan kalau pakai Vec kita perlu loop dulu setiap mau cek duplikat atau hapus data. Tapi dengan DashMap, url dijadikan key sehingga uniqueness terjaga secara otomatis dan operasinya lebih efisien
+
+3. Menurut saya kita tetap butuh DashMap meskipun sudah pakai Singleton. Karena Singleton hanya memastikan satu instance, tapi tidak menjamin thread safety. Kalau pakai HashMap biasa, bisa terjadi masalah saat beberapa thread mengakses data bersamaan. DashMap sudah dirancang untuk concurrent access, jadi keduanya punya peran masing-masing
+
 #### Reflection Publisher-2
+
+1. Menurut saya pemisahan Service dan Repository dari Model penting supaya tiap bagian punya tanggung jawab yang jelas. Model cukup merepresentasikan data, Repository mengurus akses data, dan Service mengurus business logic. Kalau semuanya digabung di Model, kode jadi susah diubah dan dipelihara karena satu perubahan bisa berdampak ke banyak tempat
+
+2. Kalau hanya pakai Model tanpa Service dan Repository, ketiga model (Program, Subscriber, Notification) akan saling bergantung satu sama lain. Misalnya Notification harus tahu cara mengambil data Subscriber, dan seterusnya. Kode jadi sangat kompleks dan rentan error ketika ada perubahan di salah satu model
+
+3. Saya sudah mencoba Postman untuk testing di tutorial ini dan cukup membantu. Kita bisa langsung coba endpoint tanpa perlu buat frontend dulu. Fitur yang menurut saya berguna adalah Collections untuk mengelompokkan semua request, dan Environment Variables untuk ganti base URL dengan mudah. Untuk group project ke depannya, fitur share collection sepertinya akan sangat membantu supaya semua anggota tim bisa testing dengan cara yang sama
+
+
 
 #### Reflection Publisher-3
