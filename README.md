@@ -93,5 +93,10 @@ This is the place for you to write reflections:
 3. Saya sudah mencoba Postman untuk testing di tutorial ini dan cukup membantu. Kita bisa langsung coba endpoint tanpa perlu buat frontend dulu. Fitur yang menurut saya berguna adalah Collections untuk mengelompokkan semua request, dan Environment Variables untuk ganti base URL dengan mudah. Untuk group project ke depannya, fitur share collection sepertinya akan sangat membantu supaya semua anggota tim bisa testing dengan cara yang sama
 
 
-
 #### Reflection Publisher-3
+
+1. Di tutorial ini kita menggunakan Push model. Publisher yang aktif mengirimkan data notifikasi langsung ke setiap subscriber setiap kali ada event (create, delete, promote)
+
+2. Kalau kita pakai Pull model, subscriber yang harus aktif mengambil data dari publisher. Keuntungannya, subscriber bisa ambil data sesuai kebutuhan dan tidak overload kalau datanya banyak. Tapi kekurangannya, subscriber perlu terus-menerus polling ke publisher untuk cek apakah ada update baru, yang membuat implementasinya lebih kompleks dan kurang efisien untuk kasus real time seperti ini
+
+3. Kalau tidak pakai multi threading, semua notifikasi dikirim secara berurutan (synchronous). Artinya kalau ada 100 subscriber, program harus tunggu notifikasi ke subscriber pertama selesai dulu baru kirim ke subscriber kedua, dan seterusnya. Ini akan membuat response time sangat lambat karena request dari user tertahan sampai semua notifikasi selesai dikirim
